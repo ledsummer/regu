@@ -652,7 +652,7 @@ export default function Index() {
           </div>
           <div>
             <h1 className="font-bold text-xl tracking-tight text-white flex items-center gap-2">
-              ReguSplit <span className="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full font-mono">v1.2</span>
+              ReguForm <span className="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full font-mono">v1.2</span>
             </h1>
             <p className="text-xs text-slate-400">Regulatory XML Splitting & Compliance Validation Ledger Platform</p>
           </div>
