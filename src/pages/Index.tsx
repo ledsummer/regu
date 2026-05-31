@@ -1146,7 +1146,17 @@ export default function Index() {
 
       {/* Footer Branding */}
       <footer className="border-t border-slate-800 bg-slate-950 py-4 text-center text-xs text-slate-500">
-        <p>© 2025 Regulatory Assurance & Audit. Built for seamless compliance officers worldwide.</p>
+        <p>
+          © 2025 Regulatory Assurance & Audit. Built for seamless compliance officers worldwide. Maintained by{" "}
+          <a 
+            href="https://www.crisrendoque.com" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="text-emerald-400 hover:underline"
+          >
+            Cris
+          </a>
+        </p>
       </footer>
     </div>
   );
