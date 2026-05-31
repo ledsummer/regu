@@ -90,6 +90,11 @@ export default function Index() {
   const [fileName, setFileName] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   
+  // Disclaimer state
+  const [showDisclaimerPopup, setShowDisclaimerPopup] = useState(() => {
+    return localStorage.getItem("regu_disclaimer_accepted") !== "true";
+  });
+
   // Parsed Data state
   const [headers, setHeaders] = useState<GlobalHeaders>({
     version: "2.0.1",
@@ -631,6 +636,14 @@ export default function Index() {
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col antialiased">
+      {/* Disclaimer Top Banner Alert */}
+      <div className="bg-amber-500/10 border-b border-amber-500/20 text-amber-200 px-6 py-3.5 text-xs flex items-start gap-3">
+        <AlertTriangle className="h-4.5 w-4.5 text-amber-500 shrink-0 mt-0.5" />
+        <p className="leading-relaxed">
+          <span className="font-bold text-amber-400">Disclaimer:</span> This application operates strictly as a stateless, client-side data transformer. All Excel parsing and XML generation occur entirely within local browser memory; no data is ever transmitted, stored, or logged externally. The tool is provided "as-is" without warranties of any kind. Final verification of XML schema compliance, data accuracy, and successful submission remains the sole responsibility of the filing entity.
+        </p>
+      </div>
+
       {/* Header Banner */}
       <header className="border-b border-slate-800 bg-slate-950/80 backdrop-blur px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -1144,10 +1157,52 @@ export default function Index() {
         </div>
       )}
 
+      {/* Disclaimer Popup Dialog Modal */}
+      {showDisclaimerPopup && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
+          <div className="bg-slate-950 border border-slate-800 rounded-xl w-full max-w-xl overflow-hidden shadow-2xl flex flex-col p-6 gap-4">
+            <div className="flex items-center gap-2.5 text-amber-400">
+              <AlertTriangle className="h-6 w-6" />
+              <h3 className="font-bold text-lg text-slate-100">
+                Stateless Operation Notice
+              </h3>
+            </div>
+            
+            <div className="space-y-3 text-xs leading-relaxed text-slate-300 border-y border-slate-850 py-4 my-2">
+              <p className="font-semibold text-slate-200">
+                Please read and accept the regulatory compliance disclaimer to proceed:
+              </p>
+              <p>
+                This application operates strictly as a stateless, client-side data transformer. All Excel parsing and XML generation occur entirely within local browser memory; no data is ever transmitted, stored, or logged externally.
+              </p>
+              <p>
+                The tool is provided "as-is" without warranties of any kind. Final verification of XML schema compliance, data accuracy, and successful submission remains the sole responsibility of the filing entity.
+              </p>
+            </div>
+
+            <div className="flex items-center justify-between mt-2 gap-4">
+              <p className="text-[10px] text-slate-500 max-w-[60%]">
+                By clicking accept, you acknowledge and agree to these terms.
+              </p>
+              <button
+                onClick={() => {
+                  localStorage.setItem("regu_disclaimer_accepted", "true");
+                  setShowDisclaimerPopup(false);
+                  showSuccess("Disclaimer accepted. Safe client-side mode active.");
+                }}
+                className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase px-5 py-2.5 rounded-lg transition shrink-0"
+              >
+                I Understand & Accept
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Footer Branding */}
       <footer className="border-t border-slate-800 bg-slate-950 py-4 text-center text-xs text-slate-500">
         <p>
-          © 2025 Regulatory Assurance & Audit. Built for seamless compliance officers worldwide. Maintained by{" "}
+          © 2026 Stateless FATCA and CRS XML Transformer. Built for seamless compliance officers worldwide. Maintained by{" "}
           <a 
             href="https://www.crisrendoque.com" 
             target="_blank" 
